@@ -1,0 +1,33 @@
+# /etc/systemd/system/op-auto-update.service
+[Unit]
+Description=OpenProject minor/patch update + critical path plugin rebuild
+After=network-online.target docker.service
+Wants=network-online.target
+Requires=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/op-auto-update.sh
+TimeoutStartSec=3h
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7
+UMask=0027
+
+# Hardening. Root is still required for /var/run/docker.sock (root-equivalent),
+# but the script can only write where it needs to. Adapt ReadWritePaths if you
+# change DATA_DIR, BACKUP_DIR or the log paths ("-" = ignore if missing).
+ProtectSystem=strict
+ReadWritePaths=/var/lib /var/log /run/lock -/root
+PrivateTmp=yes
+NoNewPrivileges=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+LockPersonality=yes
+SystemCallArchitectures=native

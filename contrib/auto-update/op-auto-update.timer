@@ -1,0 +1,12 @@
+# /etc/systemd/system/op-auto-update.timer
+[Unit]
+Description=Nightly OpenProject update check
+
+[Timer]
+OnCalendar=*-*-* 03:30:00
+RandomizedDelaySec=20min
+# false: a missed run (server off at night) is NOT caught up during the day
+Persistent=false
+
+[Install]
+WantedBy=timers.target

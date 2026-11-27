@@ -1,0 +1,9 @@
+fr:
+  project_module_critical_path: "Chemin critique"
+  permission_view_critical_path: "Voir le chemin critique"
+  critical_path:
+    errors:
+      cycle: "Dépendance circulaire détectée entre les lots de travaux : calcul impossible."
+      too_many_work_packages: "Trop de lots de travaux pour le calcul (max. %{max})."
+      too_many_relations: "Trop de relations pour le calcul (max. %{max})."
+      rate_limited: "Trop de calculs demandés, réessayez dans une minute."

@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  ruby:
+    name: Ruby (syntax + CPM tests)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f # v1.345.0
+        with:
+          ruby-version: "3.3"
+      - name: Syntax check
+        run: find . -name '*.rb' -o -name '*.gemspec' | xargs -n1 ruby -c > /dev/null
+      - name: CPM unit tests
+        run: ruby test/cpm_test.rb
+
+  frontend:
+    name: TypeScript type check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22"
+      - run: npx -y -p typescript@5.4.5 tsc --noEmit --strict --target es2020 --lib es2020,dom frontend/module/critical-path-ui.ts
+
+  scripts:
+    name: Shell + YAML lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: ShellCheck
+        run: shellcheck contrib/*.sh contrib/auto-update/*.sh
+      - name: YAML
+        run: python3 -c "import glob, yaml; [yaml.safe_load(open(f)) for f in glob.glob('config/locales/*.yml') + glob.glob('.github/workflows/*.yml')]"

@@ -1,0 +1,6 @@
+# Declares the plugin to OpenProject's Bundler.
+# The :opf_plugins group is REQUIRED: it is how OpenProject finds plugins that
+# ship Angular code (rake openproject:plugins:register_frontend).
+group :opf_plugins do
+  gem "openproject-critical_path", path: "/app/vendor/plugins/openproject-critical_path"
+end

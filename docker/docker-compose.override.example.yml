@@ -1,0 +1,24 @@
+# For the OFFICIAL multi-container setup (https://github.com/opf/openproject-docker-compose).
+#
+# Copy this file next to the official docker-compose.yml as "docker-compose.override.yml".
+# Docker Compose merges it automatically: the four services that run OpenProject now use
+# the image built with the plugin, everything else (db, cache, proxy...) is unchanged.
+#
+#   docker build -f docker/Dockerfile -t openproject-cp:17 .   (from the plugin repository)
+#   docker compose up -d                                       (from the compose directory)
+#
+# pull_policy: never  -> Compose never tries to download "openproject-cp" from Docker Hub
+#                        (it only exists on your machine).
+services:
+  web:
+    image: openproject-cp:17
+    pull_policy: never
+  worker:
+    image: openproject-cp:17
+    pull_policy: never
+  cron:
+    image: openproject-cp:17
+    pull_policy: never
+  seeder:
+    image: openproject-cp:17
+    pull_policy: never

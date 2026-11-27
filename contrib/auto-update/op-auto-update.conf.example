@@ -1,0 +1,17 @@
+# /etc/op-auto-update.conf — owned by root, mode 600 (the script refuses it otherwise).
+# Plain bash assignments only: this file is sourced by op-auto-update.sh.
+
+COMPOSE_DIR="/opt/openproject"
+BUILD_DIR="/opt/openproject-critical_path"      # git clone of this repository
+OP_MAJOR=17
+HEALTH_URL="http://localhost:8080/health_checks/default"
+MIN_AGE_DAYS=3
+KEEP_BACKUPS=2
+MAIL_TO=""
+
+# Files you deliberately bind-mount over application code (space separated).
+# ALLOWED_CODE_MOUNTS="/app/app/models/some_override.rb"
+
+# Encrypted off-site copy of each backup (requires "age" and SSH key access).
+# AGE_RECIPIENT="age1..."
+# OFFSITE_TARGET="backup@nas.example.lan:/srv/backups/openproject/"

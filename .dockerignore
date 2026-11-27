@@ -1,0 +1,11 @@
+# Only the plugin itself (and docker/Gemfile.plugins) goes into the image.
+.git
+.github
+docs
+test
+contrib
+docker
+!docker/Gemfile.plugins
+*.md
+!README.md
+!CHANGELOG.md

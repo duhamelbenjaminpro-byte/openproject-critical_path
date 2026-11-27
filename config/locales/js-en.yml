@@ -1,0 +1,8 @@
+en:
+  js:
+    critical_path:
+      toggle_label: "Show critical path"
+      loading: "computing…"
+      duration: "duration: %{count} working days"
+      error: "computation error"
+      forbidden: "access denied (module or permission missing)"

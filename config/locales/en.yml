@@ -1,0 +1,9 @@
+en:
+  project_module_critical_path: "Critical path"
+  permission_view_critical_path: "View critical path"
+  critical_path:
+    errors:
+      cycle: "Circular dependency detected between work packages: the critical path cannot be computed."
+      too_many_work_packages: "Too many work packages for the computation (max. %{max})."
+      too_many_relations: "Too many relations for the computation (max. %{max})."
+      rate_limited: "Too many computations requested, please try again in a minute."

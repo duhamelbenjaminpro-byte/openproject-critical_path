@@ -1,0 +1,8 @@
+fr:
+  js:
+    critical_path:
+      toggle_label: "Afficher le chemin critique"
+      loading: "calcul…"
+      duration: "durée : %{count} j ouvrés"
+      error: "erreur de calcul"
+      forbidden: "accès refusé (module ou permission manquant)"

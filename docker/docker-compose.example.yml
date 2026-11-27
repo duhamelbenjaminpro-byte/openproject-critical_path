@@ -1,0 +1,27 @@
+# Example: OpenProject "all-in-one" container with the critical path plugin.
+#
+#   1. cp docker/docker-compose.example.yml docker-compose.yml
+#      cp docker/.env.example .env && chmod 600 .env   (then edit .env)
+#   2. docker build -f docker/Dockerfile -t openproject-cp:17 .
+#   3. docker compose up -d
+#
+# Security notes:
+# * Secrets live in .env (mode 600), never in this file.
+# * The container is only published on 127.0.0.1: put a TLS reverse proxy
+#   (nginx, Caddy, Traefik...) in front of it and keep OPENPROJECT_HTTPS=true.
+services:
+  openproject:
+    image: openproject-cp:17          # local image built from docker/Dockerfile
+    pull_policy: never                # it does not exist on Docker Hub
+    container_name: openproject
+    ports:
+      - "127.0.0.1:8080:80"
+    environment:
+      - SECRET_KEY_BASE=${SECRET_KEY_BASE:?set SECRET_KEY_BASE in .env}
+      - OPENPROJECT_HOST__NAME=${OPENPROJECT_HOST__NAME:?set OPENPROJECT_HOST__NAME in .env}
+      - OPENPROJECT_HTTPS=true
+      - OPENPROJECT_HSTS=true
+    volumes:
+      - /var/lib/openproject/assets:/var/openproject/assets
+      - /var/lib/openproject/pgdata:/var/openproject/pgdata
+    restart: unless-stopped
